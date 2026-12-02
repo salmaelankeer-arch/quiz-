@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بنك أسئلة البرمجة والذكاء الاصطناعي</title>
+<meta name="description" content="بنك أسئلة تفاعلي لمادة البرمجة والذكاء الاصطناعي - الصف الثاني الثانوي - الفصول ١ إلى ٤">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="4" width="19" height="13" rx="2"></rect>
+          <path d="M8 20.5h8M12 17v3.5"></path>
+        </svg>
+      </span>
+      <div>
+        <h1 id="app-title">بنك أسئلة البرمجة والذكاء الاصطناعي</h1>
+        <p class="sub" id="app-sub">الصف الثاني الثانوي · الترم الأول · الفصول ١ إلى ٤</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== شاشة البداية ===== -->
+  <section id="screen-start" class="screen is-active">
+    <div class="card">
+      <h2 class="card-title">استعدي للاختبار</h2>
+      <p class="card-lead">اختاري الفصل، وبعدين ابدئي. كل سؤال بيوريكي الإجابة الصح ورقم صفحتها في الكتاب على طول.</p>
+
+      <div class="field">
+        <span class="field-label">الفصل</span>
+        <div id="chapter-chips" class="chips" role="group" aria-label="اختيار الفصل"></div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">خيارات</span>
+        <div class="toggles">
+          <label class="switch">
+            <input type="checkbox" id="shuffle-q">
+            <span>خلط ترتيب الأسئلة</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="shuffle-o">
+            <span>خلط الاختيارات</span>
+          </label>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn primary" type="button">ابدأ الاختبار</button>
+      <p id="start-hint" class="hint"></p>
+      <p id="load-error" class="error-box" hidden></p>
+    </div>
+
+    <div class="card card-soft" id="info-card">
+      <h3 class="card-title small">إزاي تحلّي صح؟</h3>
+      <ul class="tips">
+        <li>اقري السؤال وجاوبي من غير ما تفتحي الكتاب.</li>
+        <li>لو غلطتي، رقم الصفحة اللي جنب الإجابة هو اللي تفتحيه على طول.</li>
+        <li>في الآخر هتلاقي قايمة بكل الأسئلة اللي غلطتي فيها، وتقدري تحلّيها لوحدها.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== شاشة الأسئلة ===== -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-top">
+      <div class="quiz-meta">
+        <span id="q-counter" class="pill">سؤال ١ من ٩٠</span>
+        <span id="score-live" class="pill pill-score">صح ٠</span>
+        <button id="btn-quit" class="link-btn" type="button">إنهاء</button>
+      </div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressbar">
+        <i id="bar-fill"></i>
+      </div>
+    </div>
+
+    <div class="card question-card">
+      <p class="q-tag" id="q-tag"></p>
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite" hidden></div>
+      <button id="btn-next" class="btn primary" type="button" hidden>السؤال التالي</button>
+    </div>
+  </section>
+
+  <!-- ===== شاشة النتيجة ===== -->
+  <section id="screen-end" class="screen">
+    <div class="card result-card">
+      <div class="result-ring" id="result-ring">
+        <span id="result-percent">٠٪</span>
+      </div>
+      <h2 class="card-title" id="result-title">خلصتي</h2>
+      <p class="result-line" id="result-line"></p>
+      <div class="result-actions">
+        <button id="btn-review-wrong" class="btn primary" type="button">حلّي الأخطاء تاني</button>
+        <button id="btn-restart" class="btn ghost" type="button">من الأول</button>
+      </div>
+    </div>
+    <div class="card card-soft" id="wrong-card" hidden>
+      <h3 class="card-title small">الأسئلة اللي غلطتي فيها</h3>
+      <div id="wrong-list" class="wrong-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <div class="wrap">
+    <span id="footer-note">من كتاب البرمجة والذكاء الاصطناعي — الصف الثاني الثانوي، الترم الأول</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
